@@ -61,20 +61,24 @@
         const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#1dd1a1', '#5f27cd', '#ff9ff3', '#f368e0'];
 
         function createConfetti(x, y) {
-            for (let i = 0; i < 50; i++) {
+            for (let i = 0; i < 100; i++) {
                 const confetti = document.createElement('div');
                 confetti.classList.add('confetti-piece');
 
                 const color = colors[Math.floor(Math.random() * colors.length)];
                 const size = Math.random() * 10 + 5;
                 
-                // Start at a random position around the edges of the screen
-                const startX = Math.random() * window.innerWidth /2;
-                const startY = Math.random() * window.innerHeight /2;
+                // Start at a random around center
+                const startX = window.innerWidth /2 + Math.random() * 200 - 100;
+                const startY = window.innerHeight /2 + Math.random() * 200 - 100;
 
-                // Angle pointing TOWARD the button (reverse direction)
-                const angle = Math.atan2(startY - y, startX - x);
+                // Angle away from the button
+                const angle = Math.random() * 6.28;
                 const rotationSpeed = (Math.random() - 0.5) * 50;
+                const speed = Math.random() * 100 + 300;
+
+                const stepX = Math.sin(angle);
+                const stepY = Math.cos(angle);
 
                 confetti.style.backgroundColor = color;
                 confetti.style.width = size + 'px';
@@ -106,8 +110,8 @@
                     // Ease-out: fast at start, slowing as it reaches the button
                     const easeOut = 1 - Math.pow(1 - progress, 3);
 
-                    const currentX = startX + (startX - x) * easeOut;
-                    const currentY = startY + (startY - y) * easeOut;
+                    const currentX = startX + (speed * stepX) * easeOut;
+                    const currentY = startY + (speed * stepY) * easeOut;
 
                     confetti.style.left = currentX + 'px';
                     confetti.style.top = currentY + 'px';
