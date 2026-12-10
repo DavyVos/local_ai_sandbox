@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confetti Button</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .explode-btn {
+            padding: 20px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            z-index: 10;
+        }
+
+        .explode-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+        }
+
+        .explode-btn:active {
+            transform: scale(0.98);
+        }
+
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+    <button class="explode-btn" id="confettiBtn">💥 Confetti! 💥</button>
+
+    <script>
+        const button = document.getElementById('confettiBtn');
+        const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#1dd1a1', '#5f27cd', '#ff9ff3', '#f368e0'];
+
+        function createConfetti(x, y) {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti-piece');
+
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 10 + 5;
+                
+                // Start at a random position around the edges of the screen
+                const startX = Math.random() * window.innerWidth /2;
+                const startY = Math.random() * window.innerHeight /2;
+
+                // Angle pointing TOWARD the button (reverse direction)
+                const angle = Math.atan2(startY - y, startX - x);
+                const rotationSpeed = (Math.random() - 0.5) * 50;
+
+                confetti.style.backgroundColor = color;
+                confetti.style.width = size + 'px';
+                confetti.style.height = size + 'px';
+                confetti.style.left = startX + 'px';
+                confetti.style.top = startY + 'px';
+
+                if (Math.random() > 0.5) {
+                    confetti.style.borderRadius = '50%';
+                } else {
+                    confetti.style.borderRadius = '2px';
+                }
+
+                document.body.appendChild(confetti);
+
+                // Faster: 0.4 - 0.8 seconds instead of 1.5 - 2.5
+                const startTime = performance.now();
+                const duration = Math.random() * 400 + 400;
+
+                function animate(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = elapsed / duration;
+
+                    if (progress >= 1) {
+                        confetti.remove();
+                        return;
+                    }
+
+                    // Ease-out: fast at start, slowing as it reaches the button
+                    const easeOut = 1 - Math.pow(1 - progress, 3);
+
+                    const currentX = startX + (startX - x) * easeOut;
+                    const currentY = startY + (startY - y) * easeOut;
+
+                    confetti.style.left = currentX + 'px';
+                    confetti.style.top = currentY + 'px';
+                    confetti.style.transform = `rotate(${progress * rotationSpeed * 360}deg)`;
+                    // Fade in as it approaches
+                    confetti.style.opacity = progress;
+
+                    requestAnimationFrame(animate);
+                }
+
+                requestAnimationFrame(animate);
+            }
+        }
+
+        button.addEventListener('click', (e) => {
+            const rect = button.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+
+            createConfetti(x, y);
+        });
+    </script>
+</body>
+</html>
