@@ -61,7 +61,7 @@
         const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#1dd1a1', '#5f27cd', '#ff9ff3', '#f368e0'];
 
         function createConfetti(x, y) {
-            for (let i = 0; i < 100; i++) {
+            for (let i = 0; i < 50; i++) {
                 const confetti = document.createElement('div');
                 confetti.classList.add('confetti-piece');
 
@@ -75,7 +75,7 @@
                 // Angle away from the button
                 const angle = Math.random() * 6.28;
                 const rotationSpeed = (Math.random() - 0.5) * 50;
-                const speed = Math.random() * 100 + 300;
+                const speed = Math.random() * 150 + 100;
 
                 const stepX = Math.sin(angle);
                 const stepY = Math.cos(angle);
